@@ -445,8 +445,8 @@ MonoBehaviour:
   musicTracks: []
   sfx:
   - name: jet-water-skidding
-    clip: {fileID: 8300000, guid: 3f994210c5a934486b8fd1da16433953, type: 3}
-    volume: 1
+    clip: {fileID: 8300000, guid: 0dab7a3c0659a402dbc2c468fd75667a, type: 3}
+    volume: 0.524
     pitch: 1
     pitchVariance: 0
     loop: 0
@@ -498,7 +498,25 @@ MonoBehaviour:
     pitch: 1
     pitchVariance: 0
     loop: 0
-  ambience: []
+  - name: UI-click
+    clip: {fileID: 8300000, guid: 4cee08fef72e94c9ab8816ed44adfc90, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariance: 0
+    loop: 0
+  - name: wind-with-rain
+    clip: {fileID: 8300000, guid: cdbf5303c3a4d40f7b8ae89af45fd7f4, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariance: 0
+    loop: 1
+  ambience:
+  - name: low-ambient
+    clip: {fileID: 8300000, guid: beb90d39de3ed40eabdb7ad416e4792a, type: 3}
+    volume: 0.718
+    pitch: 1
+    pitchVariance: 0
+    loop: 0
   masterVolume: 1
   musicVolume: 1
   sfxVolume: 1

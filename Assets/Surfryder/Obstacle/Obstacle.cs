@@ -54,9 +54,13 @@ public class Obstacle : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if(other.CompareTag("Player"))
-        {
-            Debug.Log("Collision");
-            GameManager.gameManager.GameOver();
-        }
+    {
+        // Ignore hits after the run has already ended (e.g. overheated a moment ago)
+        if (GameManager.gameManager.gameOver) return;
+
+        Debug.Log("Collision");
+        AudioManager.Instance.PlaySFX(AudioNames.Explosion);
+        GameManager.gameManager.GameOver();
     }
+}
 }
