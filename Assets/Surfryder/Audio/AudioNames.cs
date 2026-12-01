@@ -22,5 +22,6 @@ public class AudioNames : MonoBehaviour
     public const string WindWithRain      = "wind-with-rain";
     public const string LowAmbient        = "low-ambient";
     public const string WhiteNoise        = "white-noise";
+    public const string GameMusic = "surfryder-game-audio";
 
 }

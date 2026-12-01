@@ -78,7 +78,7 @@ public class Player : MonoBehaviour
     bool overheatWarnPlaying = false;
     bool lowPowerWarnPlaying = false;
     bool airborneFromJump = false;   // true after pressing jump, until we splash back down onto the water
-    bool lowAmbientPlaying = false;  // true while the low-ambient bed is running
+    bool musicPlaying = false;       // true while the game music is running
  
     [Header("Heat and Energy Meters")]
     public bool isInSun; // set by the sun raycast (Yifan's part)
@@ -132,8 +132,8 @@ public class Player : MonoBehaviour
         // Background ambience. Safe to call again on scene reload: if it's already running it just fades back in.
         AudioManager.Instance.PlayAmbience(AudioNames.OceanWaves, 2f);
         AudioManager.Instance.PlayAmbience(AudioNames.WindWithRain, 2f);
-        AudioManager.Instance.PlayAmbience(AudioNames.LowAmbient, 2f);
-        lowAmbientPlaying = true;
+        AudioManager.Instance.PlayMusic(AudioNames.GameMusic, 1f);   // does nothing if this track is already playing
+        musicPlaying = true;
     }
  
     void FixedUpdate() {
@@ -411,11 +411,11 @@ public class Player : MonoBehaviour
         SetLoopSound(AudioNames.OverheatingWarning, false, ref overheatWarnPlaying, 0.1f, fade);
         SetLoopSound(AudioNames.LowPowerWarning, false, ref lowPowerWarnPlaying, 0.1f, fade);
  
-        // low-ambient is an ambience loop, so it's stopped through StopAmbience
-        if (lowAmbientPlaying && AudioManager.Instance != null)
+        // The game music is stopped through StopMusic
+        if (musicPlaying && AudioManager.Instance != null)
         {
-            AudioManager.Instance.StopAmbience(AudioNames.LowAmbient, fade);
-            lowAmbientPlaying = false;
+            AudioManager.Instance.StopMusic(fade);
+            musicPlaying = false;
         }
     }
  

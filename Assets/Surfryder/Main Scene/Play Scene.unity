@@ -442,11 +442,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b248d8245ca274ac5a84529c69df6908, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  musicTracks: []
+  musicTracks:
+  - name: surfryder-game-audio
+    clip: {fileID: 8300000, guid: 60526d3d487fd4bdc979f59612c49326, type: 3}
+    volume: 1
+    pitch: 1
+    pitchVariance: 0
+    loop: 1
   sfx:
   - name: jet-water-skidding
     clip: {fileID: 8300000, guid: 0dab7a3c0659a402dbc2c468fd75667a, type: 3}
-    volume: 0.524
+    volume: 0.71
     pitch: 1
     pitchVariance: 0
     loop: 0
@@ -504,19 +510,7 @@ MonoBehaviour:
     pitch: 1
     pitchVariance: 0
     loop: 0
-  - name: wind-with-rain
-    clip: {fileID: 8300000, guid: cdbf5303c3a4d40f7b8ae89af45fd7f4, type: 3}
-    volume: 1
-    pitch: 1
-    pitchVariance: 0
-    loop: 1
-  ambience:
-  - name: low-ambient
-    clip: {fileID: 8300000, guid: beb90d39de3ed40eabdb7ad416e4792a, type: 3}
-    volume: 0.718
-    pitch: 1
-    pitchVariance: 0
-    loop: 0
+  ambience: []
   masterVolume: 1
   musicVolume: 1
   sfxVolume: 1
