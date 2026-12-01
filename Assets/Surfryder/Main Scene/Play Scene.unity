@@ -452,7 +452,7 @@ MonoBehaviour:
   sfx:
   - name: jet-water-skidding
     clip: {fileID: 8300000, guid: 0dab7a3c0659a402dbc2c468fd75667a, type: 3}
-    volume: 0.71
+    volume: 0.5
     pitch: 1
     pitchVariance: 0
     loop: 0

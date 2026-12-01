@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Credits:\nEman, Lamar, Ryan, Yifan \n\nOther:\nCover page by Michael Fang\nSFX from \nMusic from "
+  m_text: "Credits:\nEman, Lamar, Ryan, Yifan \n\nOther:\nCover page by Michael Fang\nMusic by Ryan Lee\nSFX from dragon-studio, audiomass, soundshelf studio, freesoundcommunity "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
