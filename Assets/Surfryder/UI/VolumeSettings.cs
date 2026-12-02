@@ -13,7 +13,7 @@ using UnityEngine.UI;
 /// </summary>
 public class VolumeSettings : MonoBehaviour
 {
-    [Header("Optional: assign your own sliders (0..1). Leave empty to auto-build.")]
+    [Header("Sliders (optional)")]
     [SerializeField] Slider generalSlider;
     [SerializeField] Slider sfxSlider;
     [SerializeField] Slider musicSlider;

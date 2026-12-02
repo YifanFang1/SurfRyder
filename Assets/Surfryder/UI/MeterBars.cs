@@ -6,7 +6,7 @@ using UnityEngine.UI;
 // Creates itself automatically in any scene that contains a Player, so no scene setup is needed.
 public class MeterBars : MonoBehaviour
 {
-    [Header("Layout (reference resolution 1920x1080)")]
+    [Header("Layout")]
     [SerializeField] float barWidth = 600f;
     [SerializeField] float barHeight = 24f;
     [SerializeField] float bottomMargin = 30f;

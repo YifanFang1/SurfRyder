@@ -36,8 +36,8 @@ public class Player : MonoBehaviour
     [Header("Tilt Pivot")]
     [SerializeField] float tiltPivotDrop = 0.6f;  // the bank rotates around a point this far BELOW the transform
  
-    [Header("Buoyancy Point (physics only)")]
-    [SerializeField] float pivotOffset = 0f;      // the water is felt this far BELOW the transform; nothing visual or collider-related moves
+    [Header("Buoyancy Point")]
+    [SerializeField] float pivotOffset = 0f;      // water felt this far below the transform (physics only)
  
     [Header("Brake Flaps")]
     [SerializeField] Transform leftFlapPivot;     // auto-found by name if left empty
@@ -56,6 +56,10 @@ public class Player : MonoBehaviour
  
     [Header("Jump")]
     [SerializeField] float jumpForce;
+    [SerializeField] float groundedDistance = 0.5f;    // max height above water that counts as grounded
+    [SerializeField] float coyoteTime = 0.1f;          // jump grace after leaving water
+    [SerializeField] float jumpBufferTime = 0.15f;     // early-press window before landing
+    [SerializeField] float fallGravityMultiplier = 2f; // extra pull when falling
  
     [Header("Bouyant")]
     [SerializeField] float bouyantConstant;
@@ -65,6 +69,9 @@ public class Player : MonoBehaviour
     bool boosting = false;
     bool braking = false;
     bool wasGrounded = true;
+    float lastGroundedTime;
+    float jumpBufferedUntil;
+    float lastJumpTime = -10f;
     float lastVerticalSpeed;
     float currentRoll;   // degrees of bank we've applied so far
     InputAction boostAction, brakeAction, diveAction;
@@ -141,6 +148,7 @@ public class Player : MonoBehaviour
         if (manager.gameOver) { StopAllLoopSounds(0.3f); return; }
  
         IsGrounded();
+        TryJump();   // fires a buffered jump the moment we're back on the water
         CheckLanding();
         WaterPhysics();
         MoveForward();
@@ -156,7 +164,8 @@ public class Player : MonoBehaviour
         if (braking && !wasBraking && isGrounded && forwardVelocity > brakeSpeed)
             AudioManager.Instance.PlaySFX(AudioNames.CarBrake);
  
-        if(boostAction.IsPressed()) {
+        // Brake wins if both are held, so you can never boost and brake at the same time.
+        if (!braking && boostAction.IsPressed()) {
             Boost();
             boosting = true;
         }
@@ -176,14 +185,32 @@ public class Player : MonoBehaviour
         leftRight = dir;
     }
  
-    void OnJump() {
-        if (!isGrounded) return;
-        rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+    void OnJump()
+    {
+        jumpBufferedUntil = Time.time + jumpBufferTime;   // remembered briefly, so early presses still count
+        TryJump();
+    }
+
+    void TryJump()
+    {
+        if (Time.time > jumpBufferedUntil) return;                  // nothing pending
+        if (Time.time - lastJumpTime < 0.25f) return;               // no double jump while still leaving the water
+        if (Time.time - lastGroundedTime > coyoteTime) return;      // not on (or just off) the water
+
+        jumpBufferedUntil = 0f;
+        lastJumpTime = Time.time;
+        lastGroundedTime = -10f;
+
+        // Set the upward speed directly, so the jump is the same height whatever the buoyancy spring is doing.
+        Vector3 v = rb.linearVelocity;
+        v.y = Mathf.Max(v.y, 0f) + jumpForce / rb.mass;
+        rb.linearVelocity = v;
+
         WaterFloor.Splash(transform.position, jumpRippleStrength);
         airborneFromJump = true;   // the splash sound waits until we come back down
         ParticleManager.Splash(transform.position, jumpRippleStrength * 2f);
     }
- 
+
     // A hard landing sends a bigger sine-wave ring out across the water.
     void CheckLanding()
     {
@@ -226,7 +253,8 @@ public class Player : MonoBehaviour
     void IsGrounded()
     {
         float surface = WaterFloor.SurfaceAt(transform.position) + pivotOffset;   // measured at the buoyancy point below the transform
-        isGrounded = Mathf.Abs(transform.position.y - surface) < 1f;
+        isGrounded = transform.position.y - surface < groundedDistance;   // on or below the surface counts too
+        if (isGrounded) lastGroundedTime = Time.time;
     }
  
     void WaterPhysics()
@@ -236,9 +264,16 @@ public class Player : MonoBehaviour
  
         if(depth > 0.01f)
         {
-            float bouyantForce = depth * bouyantConstant - bouyantDamping * rb.linearVelocity.y;
+            // Don't damp the climb right after a jump, or the water would eat the jump.
+            float damping = (airborneFromJump && rb.linearVelocity.y > 0f) ? 0f : bouyantDamping;
+            float bouyantForce = depth * bouyantConstant - damping * rb.linearVelocity.y;
  
             rb.AddForce(Vector3.up * bouyantForce, ForceMode.Force);
+        }
+        else if (rb.linearVelocity.y < 0f)
+        {
+            // Airborne and falling: pull down harder for a snappy landing.
+            rb.AddForce(Physics.gravity * (fallGravityMultiplier - 1f), ForceMode.Acceleration);
         }
     }
  

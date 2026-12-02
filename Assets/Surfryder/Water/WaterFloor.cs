@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class WaterFloor : MonoBehaviour
 {
-    [Header("Waves (shared by the shader and the physics)")]
+    [Header("Waves")]
     [SerializeField] float waveAmplitude = 0.6f;   // big rolling swells
     [SerializeField] float waveLength = 22f;
     [SerializeField] float waveSpeed = 1.0f;
@@ -24,7 +24,7 @@ public class WaterFloor : MonoBehaviour
         public WaterPalette(Color shallow, Color deep, Color foam) { this.shallow = shallow; this.deep = deep; this.foam = foam; }
     }
 
-    [Header("Time-of-Day Colors (blended by the sun's height, like the sky)")]
+    [Header("Time-of-Day Colors")]
     [SerializeField] WaterPalette dayColors = new WaterPalette(new Color(0.20f, 0.78f, 0.88f), new Color(0.03f, 0.20f, 0.50f), Color.white);
     [SerializeField] WaterPalette duskColors = new WaterPalette(new Color(0.95f, 0.55f, 0.45f), new Color(0.25f, 0.15f, 0.38f), new Color(1f, 0.9f, 0.85f));
     [SerializeField] WaterPalette nightColors = new WaterPalette(new Color(0.08f, 0.16f, 0.32f), new Color(0.01f, 0.03f, 0.11f), new Color(0.55f, 0.65f, 0.85f));

@@ -17,11 +17,11 @@ public class SunScript : MonoBehaviour
     [SerializeField] float horizonElevation = 0f;  // at or below this the sun is set (light hidden)
 
     [Header("Skyboxes")]
-    [SerializeField] Material daySkybox;           // Procedural skybox presets: the sky smoothly blends between them
+    [SerializeField] Material daySkybox;           // Procedural presets, blended
     [SerializeField] Material duskSkybox;
     [SerializeField] Material nightSkybox;
-    [SerializeField] float dayFullElevation = 30f;   // at or above this the sky is fully "day"
-    [SerializeField] float duskElevation = 12f;      // the sky is fully "dusk" at exactly this height; night at the horizon
+    [SerializeField] float dayFullElevation = 30f;   // fully day at/above
+    [SerializeField] float duskElevation = 12f;      // fully dusk here; night at horizon
 
     [Header("Sun Motion")]
     [SerializeField] float sinkRate = 2f;          // degrees/sec the sun constantly sinks
